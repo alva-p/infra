@@ -1,0 +1,26 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  github:
+    uses: alva-p/pipelines/.github/workflows/terraform.yml@44554e6b16e2db25fb65450ad94a15d56d057582 # v1 + plan input; back to @v1 once v1 moves
+    permissions:
+      contents: read
+      security-events: write
+      id-token: write
+      pull-requests: write
+    with:
+      working-directory: github
+      plan: false # the state lives on the home server: plan and apply run there
+
+  security:
+    uses: alva-p/pipelines/.github/workflows/security.yml@v1
+    permissions:
+      contents: read
+      security-events: write
+    with:
+      codeql-languages: actions
